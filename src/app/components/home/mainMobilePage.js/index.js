@@ -2,15 +2,15 @@
 import { Icons } from "@/assets/icons/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import Drawer from "react-modern-drawer";
 import logo from "@/assets/images/logo.png";
-import autoprefixer from "autoprefixer";
 import { useRouter } from "next/navigation";
 
 const MainMobNav = ({ menus, data, brandName, isMainHome, brandColor }) => {
 
   const router = useRouter();
+  const drawerId = useId();
 
   const [isOpen, setIsOpen] = useState(false);
   const toggleDrawer = () => {
@@ -31,24 +31,20 @@ const MainMobNav = ({ menus, data, brandName, isMainHome, brandColor }) => {
           <div className="text-black flex justify-center me-12 items-center py-2">
             <div
               onClick={() =>
-                !isMainHome
-                  ? router.push(`/${brandName?.slice(1)}`)
-                  : router.push("/")
+                router.push(brandName || "/")
               }
             >
               {brandName != undefined ? (
                 // style={{ color: brandColor }}
                 <p className="font-bold text-3xl text-black" style={{ color: brandColor }}>
-                  {data[0]?.brandName?.toUpperCase()}
+                  {(data[0]?.brandName || brandName.slice(1)).toUpperCase()}
                 </p>
               ) : (
                 <Image
                   src={logo}
-                  alt={`${data[0]?.brandName} logo`}
-                  title={`${data[0]?.brandName} logo`}
-                  width={autoprefixer}
-                  height={autoprefixer}
-                  className="w-[80%] ms-4"
+                  alt={"AM Service Solution"}
+                  title={"AM Service Solution"}
+                  className="w-[80%] h-auto ms-4" sizes="55vw"
                 />
               )}
             </div>
@@ -56,6 +52,7 @@ const MainMobNav = ({ menus, data, brandName, isMainHome, brandColor }) => {
         </div>
       </div>
       <Drawer
+        customIdSuffix={drawerId}
         open={isOpen}
         onClose={toggleDrawer}
         direction="left"
@@ -64,11 +61,9 @@ const MainMobNav = ({ menus, data, brandName, isMainHome, brandColor }) => {
         <div className="text-black p-4 border-b">
           {brandName == undefined ? (<Image
             src={logo}
-            alt="logo"
-            width={autoprefixer}
-            height={autoprefixer}
+            alt="AM Service Solution"
             className="w-[80%] ms-4"
-          />) : (<div className="text-3xl font-bold text-center">{data[0]?.brandName?.toUpperCase()}</div>)}
+          />) : (<div className="text-3xl font-bold text-center">{(data[0]?.brandName || brandName.slice(1)).toUpperCase()}</div>)}
         </div>
         <div className="text-black">
           {menus?.map((menu) =>
@@ -84,20 +79,7 @@ const MainMobNav = ({ menus, data, brandName, isMainHome, brandColor }) => {
             ) : (
               <Link
                 key={menu?.id}
-                href={
-                  isMainHome
-                    ? menu?.slug
-                    : data[0] && menu?.name === "Home"
-                      ? `/${data[0]?.brandName}`
-                      : data[0]
-                        ? `/${data[0]?.brandName}${menu?.slug}`
-                        : menu?.slug
-                }
-              // href={
-              //   brandName && menu?.name === "Home"
-              //     ? router.push(`/${brandName.brand}`)
-              //     : router.push(menu?.slug)
-              // }
+                href={brandName ? brandName + (menu.name === "Home" ? "" : menu.slug) : menu.slug}
               >
                 <div
                   href={menu?.slug}
@@ -137,11 +119,11 @@ const MobileLinkNav = ({ menu, data, brandName }) => {
             data?.map((link) => (
               <Link
                 key={link?._id}
-                // href={`${process.env.NEXT_PUBLIC_HYPER_TXT}${link?.slug}`}
+                prefetch={false}
                 href={
                   menu?.name !== "Category"
-                    ? `${process.env.NEXT_PUBLIC_HYPER_TXT}${link?.slug}`
-                    : `${process.env.NEXT_PUBLIC_HYPER_TXT}${brandName}${link?.slug}`
+                    ? link.slug
+                    : brandName + link.slug
                 }
                 className="hover:text-blue-600"
               >

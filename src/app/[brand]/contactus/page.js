@@ -1,27 +1,18 @@
+import ReadingLinks from "@/app/lib/ReadingLinks";
 import ContactUsPage from "@/app/components/contact";
-import axios from "axios";
-import { notFound } from "next/navigation";
-import React from "react";
+import { brandSection, SectionIntro } from "@/app/lib/BrandSection";
 
-const BrandContactUs = async ({ params }) => {
-  const getBrand = await axios
-    .post(`${process.env.NEXT_PUBLIC_BASE_URL}/brand`, {
-      brandName: params?.brand,
-    })
-    .then((res) => {
-      return res?.data?.data;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+export async function generateMetadata({ params }) {
+  return (await brandSection(params, "contactus")).metadata;
+}
 
-  if (getBrand?.length == 0) notFound();
-
+export default async function Page({ params }) {
+  const info = await brandSection(params, "contactus");
   return (
-    <div>
-      <ContactUsPage />
-    </div>
+    <>
+      <SectionIntro info={info} />
+      <ContactUsPage heading={info.name} />
+      <ReadingLinks brand={info.label} />
+    </>
   );
-};
-
-export default BrandContactUs;
+}

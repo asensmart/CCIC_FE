@@ -1,4 +1,5 @@
 "use client";
+import { whatsapp } from "@/app/lib/phone.mjs";
 import React, { useState } from "react";
 import { menus } from "../datas/catMenus";
 import Link from "next/link";
@@ -48,7 +49,7 @@ const NavbarMenus = ({ brand, category, brandName }) => {
                 category?.map((catItem) => (
                   <Link
                     key={catItem?._id}
-                    href={`${process.env.NEXT_PUBLIC_HYPER_TXT}${brandName}${catItem.slug}`}
+                    href={brandName + catItem.slug}
                   >
                     <div
                       role="button"
@@ -103,7 +104,7 @@ const NavbarBrand = ({ brand, category, brandName }) => {
           </Link>
 
           <Link
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUM}`}
+            href={whatsapp()}
             // href={`https://wa.me/${brand?.contactNumber}`}
             className="flex items-center py-2 px-3 bg-green-600 text-white rounded-2xl"
           >

@@ -1,58 +1,27 @@
-"use client";
-import { Rating } from "@smastrom/react-rating";
-import { format } from "date-fns";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { readApi } from "@/app/lib/api.mjs";
+import { cleanRatings } from "@/app/lib/ratings.mjs";
 
-const Ratings = ({ data }) => {
-  const [ratData, setRatData] = useState([]); // Initial value
-
-  useEffect(() => {
-    if (data?.getBrand?._id) {
-      const ratingData = async () => {
-        await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/get/ratings/${data?.getBrand?._id}`
-        )
-          .then((res) => res.json())
-          .then((res) => {
-            setRatData(res?.data);
-          })
-          .catch((err) => console.log(err));
-      };
-      ratingData();
-    }
-  }, [data?.getBrand?._id]);
-
+export default async function Ratings({ id, back = "/", heading = "Customer reviews in Chennai" }) {
+  const rows = await readApi("ratings", { id }).catch(() => null);
+  const ratings = cleanRatings(rows);
   return (
-    <div className="pt-5">
-      <Link
-        href={`${process.env.NEXT_PUBLIC_HYPER_TXT}/${data?.getBrand?.slug}`}
-        className="flex justify-start ms-4"
-      >
-        <button
-          type="button"
-          className="py-3 ps-5 pe-10 bg-blue-500 hover:bg-blue-600 text-white rounded-xl"
-        >
-          &larr; Back
-        </button>
-      </Link>
-      {ratData?.map((item, index) => (
-        <div className="p-2 border-b" key={index}>
-          <p className="flex items-center">
-            <Rating
-              style={{ maxWidth: 250, width: 120 }}
-              value={item?.rating}
-              readOnly
-            />{" "}
-            <span className="ms-2 text-black" style={{ fontSize: 12 }}>
-              {format(new Date(item?.createdAt), "hh:mma dd-MM-yyyy")}
-            </span>
-          </p>
-          <p className="text-black">{item?.comment}</p>
-        </div>
+    <section className="bg-white p-5 text-black">
+      <h1 className="text-3xl font-bold mb-4">{heading}</h1>
+      <Link href={back} className="underline">Back to service details</Link>
+      {!rows ? <p role="alert">Unable to load ratings.</p> :
+        !ratings.length && <p>No ratings yet.</p>}
+      {ratings.map(({ _id, rating, comment, createdAt }, index) => (
+        <article key={_id || index} className="py-3 border-b">
+          <span aria-label={rating + " out of 5 stars"} className="text-amber-600">
+            {"★".repeat(rating)}{"☆".repeat(5 - rating)}
+          </span>{" "}
+          {createdAt && <time dateTime={createdAt}>{new Date(createdAt).toLocaleDateString("en-IN", {
+            dateStyle: "medium", timeZone: "Asia/Kolkata",
+          })}</time>}
+          <p>{comment}</p>
+        </article>
       ))}
-    </div>
+    </section>
   );
-};
-
-export default Ratings;
+}

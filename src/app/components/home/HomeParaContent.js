@@ -1,6 +1,7 @@
 "use client";
+import { whatsapp } from "@/app/lib/phone.mjs";
 import { Icons } from "@/assets/icons/icons";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -81,11 +82,6 @@ const HomeParaContent = () => {
 
   return (
     <div className="lg:mt-0 mt-4">
-      <h2 className="hidden lg:block text-center text-4xl font-bold text-[#F86E4E]">
-        <span className="underline">
-          {/* {data?.getServices?.brandName.toUpperCase()} */}{" "}
-        </span>{" "}
-      </h2>
       <div className="grid grid-cols-1 py-5 px-2 bg-white text-black">
         {/* <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_2fr] py-5 px-2 bg-white"> */}
 
@@ -99,7 +95,7 @@ const HomeParaContent = () => {
           ))
         }
 
-        <Link href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUM}`}>
+        <Link href={whatsapp()}>
             <button
               className={`flex items-center bg-green-600 text-white hover:bg-green-400 p-3 rounded-3xl`}
             >

@@ -1,9 +1,3 @@
-import axios from "axios";
+import { route } from "@/app/lib/api.mjs";
 
-export async function GET(req, res) {
-  const areas = await axios.get(
-    `${process.env.NEXT_PUBLIC_API_URL}/get/sitemapData`
-  );
-
-  return Response.json({ data: areas?.data });
-}
+export const GET = route("sitemap");

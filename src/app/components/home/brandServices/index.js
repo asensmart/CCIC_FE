@@ -1,20 +1,22 @@
 "use client";
+import { whatsapp } from "@/app/lib/phone.mjs";
 import Image from "next/image";
 import Link from "next/link";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
 import { Icons } from "@/assets/icons/icons";
 
 const BrandServices = ({ brand }) => {
   const settings = {
     dots: false,
-    infinite: true,
+    infinite: false,
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
     initialSlide: 0,
     arrows: false,
     autoplay: true,
-    autoplaySpeed: 1000,
+    autoplaySpeed: 5000,
     pauseOnHover: true,
     responsive: [
       {
@@ -57,19 +59,20 @@ const BrandServices = ({ brand }) => {
               <div className="relative border-b border-borderClr w-[100%]">
                 <Image
                   src={item?.sideThumbnail}
-                  alt={"brand image"}
-                  width={0}
-                  height={0}
-                  sizes="100vw"
-                  className="rounded-2xl w-[100%] h-[300px]"
+                  alt={item.brandName + " repair in Chennai"}
+                  width={480}
+                  height={300}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="rounded-2xl w-[100%] h-[300px] object-cover"
                 />
                 <div className="flex justify-center">
                   <div className="absolute -bottom-8 shadow-2xl rounded-xl p-3 bg-white w-32 h-20 flex items-center justify-center">
                     <Image
                       src={item?.brandLogo}
-                      alt={"brand logo"}
+                      alt={item.brandName + " logo"}
                       width={70}
-                      height={0}
+                      height={52}
+                      className="object-contain max-h-full"
                     />
                   </div>
                 </div>
@@ -77,18 +80,15 @@ const BrandServices = ({ brand }) => {
               <div className="text-center py-8 px-3">
                 <div className="h-[155px] overflow-hidden mt-2">
                   <h3 className="font-bold text-2xl">{item?.brandName}</h3>
-                  <div
-                    className="more-info text-xl"
-                    dangerouslySetInnerHTML={{ __html: item?.metaTitle }}
-                  />
+                  <div className="more-info text-xl">{item.metaTitle}</div>
                 </div>
                 <div className="flex justify-between items-end mt-3 px-3">
-                  <Link href={item?.slug}>
+                  <Link href={item.slug} prefetch={false} aria-label={"Book " + item.brandName + " repair"}>
                     <button className="py-2 px-3 text-blue-600 rounded-2xl border border-blue-600 hover:bg-blue-600 hover:text-white hover:transition-all hover:ease-in hover:duration-200">
                       <b>Book Now</b>
                     </button>
                   </Link>
-                  <Link href={`https://wa.me/${item?.contactNumber}`}>
+                  <Link href={whatsapp(item.contactNumber)}>
                     <div className="flex flex-col justify-center items-center text-whatsapp hover:text-green-500">
                       <div>
                         <Icons.whatsApp size={35} />

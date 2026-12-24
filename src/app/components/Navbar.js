@@ -1,4 +1,5 @@
 "use client";
+import { whatsapp } from "@/app/lib/phone.mjs";
 import React, { useEffect, useState } from "react";
 // import { menus } from "../datas/Navmenus";
 import Link from "next/link";
@@ -6,7 +7,6 @@ import { Icons } from "@/assets/icons/icons";
 import logo from "@/assets/images/logo.png";
 import Image from "next/image";
 import NavMailHead from "./navHead/navMailHead";
-import autoprefixer from "autoprefixer";
 
 const NavbarMenus = ({ menus, data }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +38,7 @@ const NavbarMenus = ({ menus, data }) => {
             >
               {data?.length > 0 ? (
                 data?.map((subMenu) => (
-                  <Link key={subMenu?._id} href={`${subMenu?.slug}`}>
+                  <Link prefetch={false} key={subMenu?._id} href={`${subMenu?.slug}`}>
                     <div
                       role="button"
                       className="p-2 hover:bg-slate-300 hover:transition-all hover:duration-700 hover:ease-out"
@@ -68,10 +68,8 @@ const Navbar = ({ menus, data }) => {
         <div className="w-[70%] items-center">
           <Image
             src={logo}
-            alt="logo"
-            title="Logo"
-            width={autoprefixer}
-            height={autoprefixer}
+            alt="AM Service Solution"
+            sizes="(min-width: 1024px) 22vw, 140px"
           />
         </div>
         <div className="">
@@ -86,7 +84,7 @@ const Navbar = ({ menus, data }) => {
           </Link>
 
           <Link
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUM}`}
+            href={whatsapp()}
             className="flex items-center py-2 px-3 bg-green-600 text-white rounded-2xl"
           >
             <Icons.phone className="mr-2" /> WhatsApp

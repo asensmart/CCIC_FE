@@ -5,30 +5,12 @@ import React from "react";
 import whyChooseImg from "@/assets/images/whyChooseUs.webp";
 
 const features = [
-  {
-    title: "Expert Technicians in Chennai",
-    desc: "Our certified and experienced technicians specialize in LED TV Repair, LCD TV Repair, Smart TV Repair, OLED TV Repair, QLED TV Repair, TV Panel Repair, TV Motherboard Repair, and TV Screen Repair for all leading brands including Samsung, LG, Sony, Mi, OnePlus, TCL, VU, Panasonic, Haier, Acer, Kodak, and more.",
-  },
-  {
-    title: "Fast & Same-Day Appliance Repair",
-    desc: "Get fast and reliable same-day TV repair service in Chennai. We diagnose and fix display issues, sound problems, power failures, motherboard faults, backlight issues, and screen defects efficiently.",
-  },
-  {
-    title: "100% Genuine Spare Parts",
-    desc: "Every repair uses original spare parts to ensure long-lasting performance and high-quality service with a warranty.",
-  },
-  {
-    title: "Affordable & Transparent Pricing",
-    desc: "Get reliable TV repair in Chennai at fair prices with no hidden costs.",
-  },
-  {
-    title: "Doorstep Service",
-    desc: "Doorstep Service Across All Chennai Areas – We serve T. Nagar, Anna Nagar, Velachery, Tambaram, Adyar, Porur, and nearby areas.",
-  },
-  {
-    title: "24/7 Customer Support",
-    desc: "Our dedicated team is available around the clock to make your TV repair experience in Chennai smooth and hassle-free.",
-  },
+  { title: "No picture", desc: "Can you still hear sound? Does the TV menu appear?" },
+  { title: "No sound", desc: "Does it happen with one app or channel, or with everything you watch?" },
+  { title: "Power problems", desc: "Does the standby light come on, blink or stay off?" },
+  { title: "Lines or dark areas", desc: "Do the marks stay in one place, even when the content changes?" },
+  { title: "Smart TV issues", desc: "Which app or input is affected? Include the exact error message if one appears." },
+  { title: "Intermittent faults", desc: "How long does the TV run before the fault appears? Does it happen every time?" },
 ];
 
 const WhyChooseUs = () => {
@@ -36,10 +18,10 @@ const WhyChooseUs = () => {
     <section className="px-4 pb-4 bg-white">
       <div className="mb-3">
         <h2 className="text-center text-3xl font-bold text-blue-600">
-          <span className="text-black">Why</span> Choose Us
+          <span className="text-black">What to tell us</span> about your TV
         </h2>
         <p className="text-black text-center text-xl">
-          Trusted TV Repair Service Center Chennai
+          Details to include in your repair request
         </p>
       </div>
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8 items-center">
@@ -48,11 +30,11 @@ const WhyChooseUs = () => {
           <div className="flex-1 flex flex-col items-center relative w-full">
             <Image
               src={whyChooseImg}
-              alt="Office"
+              alt="AM Service Solution in Chennai"
               width={500}
               height={350}
               className="rounded-lg object-cover w-full max-w-md"
-              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>
         </div>
@@ -65,7 +47,7 @@ const WhyChooseUs = () => {
             WHY CHOOSE US
           </a> */}
           <p className="text-gray-600 mb-6">
-            When it comes to TV  in Chennai, we are a reliable All Brand service center providing professional and efficient solutions. Here’s what makes us the preferred choice for our customers:
+            Describe what you see or hear. You do not need to identify a faulty part to send an enquiry.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             {features.map((feature, idx) => (
@@ -88,11 +70,11 @@ const WhyChooseUs = () => {
           <div className="flex-1 flex flex-col items-center relative w-full">
             <Image
               src={whyChooseImg}
-              alt="Office"
+              alt="AM Service Solution in Chennai"
               width={500}
               height={350}
               className="rounded-lg object-cover w-full max-w-md"
-              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
             <div
               className="absolute top-[5%] left-1/2 -translate-x-1/2 bg-white shadow-lg rounded-lg px-4 py-2 flex items-center gap-2"
@@ -100,7 +82,7 @@ const WhyChooseUs = () => {
             >
               <FaUserTie className="text-blue-600 text-xl" />
               <span className="font-semibold text-gray-800 text-sm">
-                We&apos;re Best Technician in Chennai
+                TV service enquiries in Chennai
               </span>
             </div>
           </div>

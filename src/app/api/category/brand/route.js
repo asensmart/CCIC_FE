@@ -1,16 +1,3 @@
-import axios from "axios";
+import { route } from "@/app/lib/api.mjs";
 
-export async function POST(req) {
-  const data = await req.json();
-
-  const catByBrand = await axios
-    .get(
-      `${process.env.NEXT_PUBLIC_API_URL}/get/categoriesByBrand?brandName=${data?.brandName}`
-    )
-    .then((res) => {
-      return res?.data;
-    })
-    .catch((err) => console.log(err));
-
-  return Response.json({ data: catByBrand });
-}
+export const POST = route("category/brand", ["brandName"], true);

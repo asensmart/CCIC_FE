@@ -1,15 +1,11 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import MainMobNav from "../../home/mainMobilePage.js";
 import Navbar from "../../Navbar.js";
 import { menus } from "@/app/datas/Navmenus.js";
 
 const MainNavbar = ({ brandData, isMainHome }) => {
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    setData(brandData);
-  }, [brandData]);
+  const data = brandData ?? [];
 
   return (
     <div>
