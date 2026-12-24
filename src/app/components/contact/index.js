@@ -1,12 +1,12 @@
 "use client";
+import { trackLead } from "@/app/components/ContactEvents";
 import axios from "axios";
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import contactBanner from "@/assets/images/HomeContactBanner 22-09.jpg";
-import contactBannerMob from "@/assets/images/HomeContactBanner 22-09.jpg";
 import contactImg from "@/assets/images/contactSideImg.jpg";
 
-const ContactUsPage = () => {
+const ContactUsPage = ({ heading }) => {
   const form = useRef();
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -35,6 +35,7 @@ const ContactUsPage = () => {
           setName("");
           setmessage("");
           // console.log("result --->", result?.data?.message);
+          trackLead();
           alert("Message Sent Successfully!");
         },
         (error) => {
@@ -46,24 +47,14 @@ const ContactUsPage = () => {
 
   return (
     <div className="bg-white">
-      <Image
-        alt="about banner image"
-        className="hidden lg:block w-[100%]"
-        src={contactBanner}
-      />
-
-      <Image
-        alt="about banner image"
-        className="object-cover block lg:hidden w-[100%]"
-        src={contactBannerMob}
-      />
+      <Image src={contactBanner} alt="" preload sizes="100vw" className="w-full h-auto" />
       <div className="mt-4">
         <h1 className="text-orangeText text-4xl font-bold text-center">
-          HAVE SOME QUESTION?
+          {heading || "Contact AM Service Solution in Chennai"}
         </h1>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] ">
           <div className="flex justify-center">
-            <Image src={contactImg} alt="about image" width={500} />
+            <Image src={contactImg} alt="Contact the Chennai repair team" width={500} />
           </div>
           <div className="text-black p-4">
             <form

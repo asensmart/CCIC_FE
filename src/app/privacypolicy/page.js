@@ -1,15 +1,16 @@
+import { metadataFor, PageSeo } from "../lib/Seo";
+import { getBrands } from "@/app/lib/server";
 import MainNavbar from "../components/shared/Nav/Navbar";
 
+export const metadata = metadataFor("/privacypolicy", "Privacy policy | AM Service Solution",
+  "Learn how AM Service Solution collects, uses and protects visitor information and how to contact us about your privacy.");
+
 const PrivacyPolicy = async () => {
-  const brandData = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/get/brands`)
-    .then((res) => res.json())
-    .then((res) => {
-      return res.data;
-    })
-    .catch((err) => console.log(err));
+  const brandData = await getBrands();
   return (
     <>
       <MainNavbar brandData={brandData} />
+      <PageSeo path="/privacypolicy" type="WebPage" name={metadata.title} />
       <div className="p-2 bg-white text-black">
         <h1>Privacy Policy for AM Service Solution</h1>
 

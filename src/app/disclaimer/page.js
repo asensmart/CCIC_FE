@@ -1,15 +1,16 @@
+import { metadataFor, PageSeo } from "../lib/Seo";
+import { getBrands } from "@/app/lib/server";
 import MainNavbar from "../components/shared/Nav/Navbar";
 
+export const metadata = metadataFor("/disclaimer", "Website disclaimer | AM Service Solution",
+  "Read the terms covering service information, external links and use of the AM Service Solution website.");
+
 const Disclaimer = async () => {
-  const brandData = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/get/brands`)
-    .then((res) => res.json())
-    .then((res) => {
-      return res.data;
-    })
-    .catch((err) => console.log(err));
+  const brandData = await getBrands();
   return (
     <>
       <MainNavbar brandData={brandData} />
+      <PageSeo path="/disclaimer" type="WebPage" name={metadata.title} />
       <div className="p-2 bg-white text-black">
         <h1>Disclaimer for AM Service Solution</h1>
 

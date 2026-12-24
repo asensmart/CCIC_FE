@@ -14,15 +14,15 @@ const OurServices = () => {
       alt: "TV Repair in Chennai",
       title: "TV Repair in Chennai",
       description:
-        "LED, LCD, Smart, UHD & QLED TV repair for all brands. Same-day doorstep service with genuine spare parts.",
+        "Ask about service for your LED, LCD, Smart, UHD or QLED TV model.",
     },
     {
       id: 2,
       img: about2,
-      alt: "All Brand LED TV Repair Service in Chennai",
-      title: "All Brand LED TV Repair Service in Chennai",
+      alt: "LED TV repair in Chennai",
+      title: "LED TV repair in Chennai",
       description:
-        "Expert LED TV Repair Service for Samsung, LG, Sony, Mi, OnePlus, TCL, Vu and more. Same-day doorstep service for display, sound, power and motherboard issues.",
+        "Find repair information for Samsung, LG, Mi, OnePlus, TCL and Vu TVs.",
     },
     {
       id: 3,
@@ -38,7 +38,7 @@ const OurServices = () => {
       alt: "TV Panel and Motherboard TV Repair Service in Chennai",
       title: "TV Panel and Motherboard TV Repair Service in Chennai",
       description:
-        "Advanced chip-level TV repair for motherboard, power supply board, T-Con board and panel issues. Genuine spare parts with warranty support.",
+        "Advanced chip-level TV repair for motherboard, power supply board, T-Con board and panel issues.",
     },
   ];
   return (
@@ -55,11 +55,11 @@ const OurServices = () => {
           >
             <Image
               src={service?.img}
-              alt="Service Card"
+              alt={service.alt}
               width={400}
               height={250}
               className="w-full h-48 object-cover"
-              priority
+              sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
             />
             <div className="p-6 h-full">
               <h3 className="text-xl font-bold mb-2 text-black">

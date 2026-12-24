@@ -45,7 +45,7 @@ const NavMailHead = () => {
         <a
           href="https://www.instagram.com/amservicesolution/"
           target="_blank"
-          className="size-8 rounded-full bg-gradient-to-br from-pink-500 to-yellow-500 flex items-center justify-center text-white"
+          className="size-8 rounded-full bg-linear-to-br from-pink-500 to-yellow-500 flex items-center justify-center text-white"
         >
           <Icons.instagram size={18} />
         </a>

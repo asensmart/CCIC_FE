@@ -1,37 +1,15 @@
-import axios from "axios";
+import { readApi } from "./lib/api.mjs";
+import { sitemapEntries } from "./lib/seo.mjs";
 
-export const revalidate = 3600; // 1 hour
+export const revalidate = 3600;
 
 export default async function sitemap() {
-  var mapData = [];
-  const areas = await axios.get(
-    `${process.env.NEXT_PUBLIC_API_URL}/get/sitemapData`
-  );
-
-  const defaultData = [
-    {
-      url: "https://www.customercareinchennai.com/",
-      lastModified: new Date(),
-      priority: 0.5,
-    },
-    // {
-    //   url: "https://www.customercareinchennai.com/aboutus",
-    //   lastModified: new Date(),
-    //   priority: 0.5,
-    // },
-    // {
-    //   url: "https://www.customercareinchennai.com/contactus",
-    //   lastModified: new Date(),
-    //   priority: 0.5,
-    // },
-    {
-      url: "https://www.customercareinchennai.com/blog",
-      lastModified: new Date(),
-      priority: 0.5,
-    },
-  ];
-
-  mapData = [...defaultData, ...areas?.data];
-
-  return mapData;
+  // Fail regeneration on an outage so Next retains the last complete sitemap.
+  const [areas, brands, blogs] = await Promise.all([
+    readApi("sitemap"), readApi("brands"), readApi("blogs"),
+  ]);
+  if (!areas?.length || !brands?.length || !Array.isArray(blogs)) {
+    throw new Error("Incomplete sitemap data");
+  }
+  return sitemapEntries(areas, brands, blogs);
 }

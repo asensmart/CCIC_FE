@@ -25,8 +25,7 @@ const steps = [
         <a href="tel:7550052019" className="font-bold text-blue-700">
           7550052019
         </a>{" "}
-        or submit an online service request form on our website. We provide 24/7
-        support to help you anytime.
+        or submit an online service request form on our website.
       </>
     ),
   },
@@ -34,25 +33,25 @@ const steps = [
     icon: <FaCalendarAlt className="text-blue-600 text-2xl md:text-3xl" />,
     title: "Schedule a Convenient Slot",
     description:
-      "Choose your preferred time and location in Chennai. We provide same-day doorstep service for TV Repair Service.",
+      "Share your locality and preferred time. Confirm that the team can visit your address.",
   },
   {
     icon: <FaTools className="text-blue-600 text-2xl md:text-3xl" />,
     title: "Technician Visit & Diagnosis",
     description:
-      "Our certified technician visits your home, inspects the TV, and provides a transparent cost estimate before starting the repair.",
+      "Ask how the TV will be assessed and what the inspection will cost.",
   },
   {
     icon: <FaShieldAlt className="text-blue-600 text-2xl md:text-3xl" />,
-    title: "Genuine Repair with Warranty",
+    title: "Check the repair terms",
     description:
-      "We use 100% original spare parts to ensure long-lasting performance. We provide a warranty with every service to ensure complete satisfaction.",
+      "Ask which parts are needed and what written coverage applies to the parts and labour.",
   },
   {
     icon: <FaMoneyCheckAlt className="text-blue-600 text-2xl md:text-3xl" />,
-    title: "Pay After Service Completion",
+    title: "Confirm payment details",
     description:
-      "No advance payments! Pay only once you are fully satisfied with the service. We offer secure & easy payment options (cash, UPI, or card).",
+      "Confirm the total, payment method and due date before agreeing to a repair.",
   },
 ];
 
@@ -75,9 +74,9 @@ const BookService = () => {
         {steps.map((step, idx) => (
           <div
             key={idx}
-            className="flex lg:items-center items-start gap-4 bg-blue-50 rounded-md p-4 shadow-sm"
+            className="flex lg:items-center items-start gap-4 bg-blue-50 rounded-md p-4 shadow-xs"
           >
-            <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white border border-blue-200">
+            <div className="shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white border border-blue-200">
               {step.icon}
             </div>
             <div>

@@ -1,6 +1,15 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+/* Preserve the default border color used by the existing Tailwind 3 layouts. */
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+}
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -89,3 +98,22 @@ body {
 .more-info * {
   font-size: 1rem !important; /* Tailwind's text-sm */
 }
+
+.repair-content {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.repair-content :is(h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.25em 0 0.5em;
+}
+.repair-content h2 { font-size: 1.5rem; }
+.repair-content h3 { font-size: 1.25rem; }
+.repair-content p { margin-block: 0.75em; }
+.repair-content :is(ul, ol) { padding-inline-start: 1.6em; }
+.repair-content ul { list-style: disc; }
+.repair-content ol { list-style: decimal; }
+.repair-content a { text-decoration: underline; color: #1d4ed8; }
+.repair-content img { max-width: 100%; height: auto; }

@@ -1,142 +1,107 @@
 "use client";
 import { Rating } from "@smastrom/react-rating";
-import { format } from "date-fns";
-import React, { useEffect, useState } from "react";
-import axios, * as others from "axios";
-import Ratings from "./rating/Ratings";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { readApi } from "@/app/lib/api.mjs";
+import { cleanRatings, summarize, validateReview } from "@/app/lib/ratings.mjs";
 
-const RatingCom = ({ data }) => {
-
-  const [rating, setRating] = useState(0); // Initial value
-  const [comment, setComment] = useState(""); // Initial value
-  const [commentErr, setCommentErr] = useState(""); // Initial value
-  const [ratData, setRatData] = useState([]); // Initial value
-  const [reFetch, setReFetch] = useState(false); // Initial value
+const RatingCom = ({ data, initialRows = [], initialCount = 0, onScore }) => {
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState("");
+  const [commentErr, setCommentErr] = useState("");
+  const [ratData, setRatData] = useState(initialRows);
+  const [count, setCount] = useState(initialCount);
+  const [saving, setSaving] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [loadError, setLoadError] = useState(false);
+  const id = data?._id;
 
   useEffect(() => {
-    if (data?._id) {
-      const ratingData = async () => {
-        // console.log("enter fun --->", data?._id);
-        await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/get/ratings/${data?._id}`
-        )
-          .then((res) => res.json())
-          .then((res) => {
-            // console.log("res data --->", res?.data);
-            setRatData(res?.data);
-          })
-          .catch((err) => console.log(err));
-      };
-      ratingData();
+    if (!id && !revision) return;
+    let active = true;
+    readApi("ratings", { id }, { cache: "no-store" })
+      .then(rows => {
+        if (!active) return;
+        if (!Array.isArray(rows)) throw new Error("Invalid ratings");
+        const ratings = cleanRatings(rows);
+        setRatData(ratings.slice(0, 3));
+        setCount(ratings.length);
+        setLoadError(false);
+        onScore?.(summarize(ratings)?.ratingValue);
+      })
+      .catch(() => { if (active) setLoadError(true); });
+    return () => { active = false; };
+  }, [id, revision, onScore]);
+
+  async function submit() {
+    if (saving) return;
+    const error = validateReview(rating, comment);
+    setCommentErr(error);
+    if (error) return;
+    setSaving(true);
+    try {
+      const endpoint = id ? "postRating" : "HomePostRating";
+      await axios.post(process.env.NEXT_PUBLIC_API_URL + "/post/" + endpoint, {
+        rating, comment: comment.trim(), ...(id && { brandId: id }),
+      }, { timeout: 10000 });
+      setComment("");
+      setRating(0);
+      setRevision(value => value + 1);
+    } catch {
+      setCommentErr("Failed to submit comment. Please try again.");
+    } finally {
+      setSaving(false);
     }
-  }, [data?._id, reFetch]);
+  }
 
-  const ratingHandler = async (id, rating, comment) => {
-    // Trim the comment to check if it's not just whitespace
-    const trimmedComment = comment.trim();
-
-    if (trimmedComment !== "") {
-      setCommentErr("");
-      const postData = {
-        rating: rating,
-        comment: trimmedComment,
-        brandId: id,
-      };
-
-      axios
-        .post(`${process.env.NEXT_PUBLIC_API_URL}/post/postRating`, postData)
-        .then((res) => {
-          setReFetch(!reFetch);
-          setComment("");
-          setRating(5);
-          setCommentErr(""); // Clear any error on success
-        })
-        .catch((err) => {
-          console.log(err);
-          setCommentErr("Failed to submit comment. Please try again.");
-        });
-    } else {
-      setCommentErr("Please enter a comment before submitting");
-    }
-  };
   return (
-    <div className="p-2">
-      <section className="">
-        <h2 className="text-2xl text-center font-bold mt-3">
-          Rating and comments
-        </h2>
-        <div className="mb-3">
+    <section className="p-2 text-black">
+      <h2 className="text-2xl text-center font-bold mt-3">Rating and comments</h2>
+      <div className="flex items-center">
+        <Rating style={{ maxWidth: 200 }} value={rating} isDisabled={saving}
+          onChange={value => { setRating(value); setCommentErr(""); }} />
+        <span className="ms-3">{count} Ratings</span>
+      </div>
+      <textarea
+        className="p-2 w-full textAreaBox text-black"
+        rows="1"
+        placeholder="Add a comment"
+        aria-label="Add a comment"
+        disabled={saving}
+        value={comment}
+        onChange={event => { setComment(event.target.value); setCommentErr(""); }}
+      />
+      {commentErr && <p role="alert" className="text-red-600 text-sm">{commentErr}</p>}
+      <div className="flex justify-end">
+        <button type="button" disabled={saving} onClick={submit}
+          className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl disabled:opacity-50">
+          {saving ? "Submitting…" : "Add comment"}
+        </button>
+      </div>
+      {loadError && <p role="alert">Could not refresh ratings. Please reload the page.</p>}
+      {ratData.map((item, index) => (
+        <div className="p-2 border-b" key={item._id ?? index}>
           <div className="flex items-center">
-            <Rating
-              style={{ maxWidth: 200 }}
-              value={rating}
-              onChange={setRating}
-            />
-            <span className="ms-3">{ratData?.length} Ratings</span>
+            <Rating style={{ width: 120 }} value={item.rating} readOnly />
+            {item.createdAt && (
+              <time className="ms-2 text-xs" dateTime={item.createdAt}>
+                {new Date(item.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
+              </time>
+            )}
           </div>
-          <textarea
-            className={`p-2 w-[100%] textAreaBox ${commentErr ? 'border-2 border-red-500' : ''}`}
-            rows="1"
-            placeholder="Add a comment"
-            value={comment}
-            onChange={(e) => {
-              setComment(e.target.value);
-              // Clear error when user starts typing
-              if (commentErr) {
-                setCommentErr("");
-              }
-            }}
-          />
-          {commentErr && (
-            <p className="text-red-500 text-sm mt-1">{commentErr}</p>
-          )}
-          <div className="flex justify-end">
-            <button
-              type="button"
-              className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl"
-              onClick={() => ratingHandler(data?._id, rating, comment)}
-            >
-              Add comment
-            </button>
-          </div>
+          <p>{item.comment}</p>
         </div>
-      </section>
-      <section>
-        <div className="">
-          {ratData?.slice(0, 3)?.map((item, index) => (
-            <div className="p-2 border-b" key={index}>
-              <p className="flex items-center">
-                <Rating
-                  style={{ maxWidth: 250, width: 120 }}
-                  value={item?.rating}
-                  readOnly
-                />{" "}
-                <span className="ms-2" style={{ fontSize: 12 }}>
-                  {format(new Date(item?.createdAt), "hh:mma dd-MM-yyyy")}
-                </span>
-              </p>
-              <p>{item?.comment}</p>
-            </div>
-          ))}
-
-          <Link
-            href={`${process.env.NEXT_PUBLIC_HYPER_TXT}/${data?.slug}/ratings`}
-            className="flex justify-center m-3"
-            style={{
-              visibility: ratData?.length < 3 ? "hidden" : "visible",
-            }}
-          >
-            <button
-              type="button"
-              className="py-3 px-10 bg-blue-500 hover:bg-blue-600 text-white rounded-xl"
-            >
-              See All Review
-            </button>
+      ))}
+      {count > 3 && (
+        <div className="flex justify-center m-3">
+          <Link href={(data?.slug || "") + "/ratings"}
+            className="py-3 px-10 bg-blue-500 hover:bg-blue-600 text-white rounded-xl">
+            See all reviews
           </Link>
         </div>
-      </section>
-    </div>
+      )}
+    </section>
   );
 };
 

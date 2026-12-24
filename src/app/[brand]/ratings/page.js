@@ -1,31 +1,18 @@
+import ReadingLinks from "@/app/lib/ReadingLinks";
 import Ratings from "@/app/components/shared/rating/Ratings";
-import axios from "axios";
-import { notFound } from "next/navigation";
-import React from "react";
+import { brandSection, SectionIntro } from "@/app/lib/BrandSection";
 
-const page = async ({ params }) => {
-  const getBrand = await axios
-    .post(`${process.env.NEXT_PUBLIC_BASE_URL}/brand`, {
-      brandName: params?.brand,
-    })
-    .then((res) => {
-      return res?.data?.data;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+export async function generateMetadata({ params }) {
+  return (await brandSection(params, "ratings")).metadata;
+}
 
-  if (getBrand?.length == 0) notFound();
-
-  const data = {
-    getBrand: getBrand,
-  };
-
+export default async function Page({ params }) {
+  const info = await brandSection(params, "ratings");
   return (
-    <div className="bg-white">
-      <Ratings data={data} />
-    </div>
+    <>
+      <SectionIntro info={info} />
+      <Ratings heading={info.name} id={info.record._id} back={info.record.slug} />
+      <ReadingLinks brand={info.label} />
+    </>
   );
-};
-
-export default page;
+}

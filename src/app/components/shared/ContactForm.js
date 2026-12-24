@@ -1,9 +1,11 @@
 "use client";
+import { whatsapp } from "@/app/lib/phone.mjs";
+import { trackLead } from "@/app/components/ContactEvents";
 import axios from "axios";
 import React, { useRef, useState } from "react";
 import { Icons } from "@/assets/icons/icons";
 
-const ContactForm = ({ Title, BrandName }) => {
+const ContactForm = ({ Title, BrandName, intro }) => {
   const form = useRef();
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -33,6 +35,7 @@ const ContactForm = ({ Title, BrandName }) => {
           setName("");
           setmessage("");
           // console.log("result --->", result?.data?.message);
+          trackLead();
           alert("Message Sent Successfully!");
         },
         (error) => {
@@ -43,7 +46,8 @@ const ContactForm = ({ Title, BrandName }) => {
   };
   return (
     <>
-      <div className="text-3xl font-bold text-center pt-4">{Title}</div>
+      <h1 className="text-3xl font-bold text-center pt-4">{Title}</h1>
+      {intro && <p className="mx-auto mt-3 max-w-2xl px-4 text-center">{intro}</p>}
 
       {/* Phone Button */}
       <div className="flex justify-center mt-6">
@@ -134,7 +138,7 @@ const ContactForm = ({ Title, BrandName }) => {
           <div className="bg-white rounded-lg shadow-md p-5">
             <div className="flex items-start justify-between mb-3">
               <h3 className="text-xl font-bold text-black">Emergency Service 24/7</h3>
-              <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUM}`}><Icons.whatsApp className="text-black text-3xl" /></a>
+              <a href={whatsapp()}><Icons.whatsApp className="text-black text-3xl" /></a>
 
             </div>
             <p className="text-black mb-4">Available: 24/7 WhatsApp</p>

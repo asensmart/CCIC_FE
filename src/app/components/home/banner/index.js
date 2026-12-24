@@ -1,5 +1,7 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import { whatsapp } from "@/app/lib/phone.mjs";
+import { trackLead } from "@/app/components/ContactEvents";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import homeBanner from "@/assets/images/Homebanner.jpg";
@@ -7,9 +9,8 @@ import homeBannerMobile from "@/assets/images/HomebannerMobile.jpg";
 import { Icons } from "@/assets/icons/icons";
 import axios from "axios";
 
-const BannerContent = () => {
+const BannerContent = ({ score }) => {
   const form = useRef();
-  const [isMobile, setIsMobile] = useState(false);
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
   const [email, setEmail] = useState("");
@@ -38,6 +39,7 @@ const BannerContent = () => {
           setName("");
           setmessage("");
           // console.log("result --->", result?.data?.message);
+          trackLead();
           alert("Message Sent Successfully!");
         },
         (error) => {
@@ -47,15 +49,12 @@ const BannerContent = () => {
       );
   };
 
-  useEffect(() => {
-    // This runs only on the client
-    setIsMobile(window.outerWidth <= 769);
-  }, []);
   return (
     <>
       <div className=" font-bold pt-4 text-black">
-        <p className="text-black mr-5 text-right text-xl lg:text-2xl"><Link href={`/ratings`}><span className="flex justify-end items-center">(<span className="hover:underline">Ratings 4.9</span> <Icons.star className="text-yellow-400" /> )</span> </Link></p>
-        <p className="text-[2rem] text-center">{"TV Repair Service Center Chennai"}</p>
+        <p className="text-black mr-5 text-right text-xl lg:text-2xl"><Link href={`/ratings`}><span className="flex justify-end items-center">(<span className="hover:underline">Ratings{score ? " " + score : ""}</span> {score && <Icons.star className="text-yellow-400" />} )</span> </Link></p>
+        <h1 className="text-[2rem] text-center">TV repair service in Chennai</h1>
+        <p className="mx-auto max-w-2xl px-4 text-center font-normal">For a TV repair enquiry, tell AM Service Solution your model, locality and what happens when you turn the TV on. <Link className="underline" href="/repair-guide">See what to ask about costs</Link> or <Link lang="ta" className="underline" href="/ta/repair-guide">தமிழில் படிக்கவும்</Link>.</p>
       </div>
 
       {/* Phone Button */}
@@ -147,7 +146,7 @@ const BannerContent = () => {
           <div className="bg-white rounded-lg shadow-md p-5">
             <div className="flex items-start justify-between mb-3">
               <h3 className="text-xl font-bold text-black">Emergency Service 24/7</h3>
-              <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUM}`}><Icons.whatsApp className="text-black text-3xl" /></a>
+              <a href={whatsapp()}><Icons.whatsApp className="text-black text-3xl" /></a>
 
             </div>
             <p className="text-black mb-4">Available: 24/7 WhatsApp</p>

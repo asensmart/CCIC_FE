@@ -4,50 +4,37 @@ import BrandMobileNav from "../components/home/brandMobileNav.js";
 import { menus } from "../datas/catMenus";
 import { Icons } from "@/assets/icons/icons";
 import React from "react";
-import { notFound } from "next/navigation";
-import axios from "axios";
+import { required, optionalList } from "@/app/lib/server";
 
-export default async function RootLayout({ children, params }) {
-  const getCatByBrand = await axios
-    .post(`${process.env.NEXT_PUBLIC_BASE_URL}/category/brand`, {
-      brandName: params?.brand,
-    })
-    .then((res) => {
-      return res?.data?.data;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+export default async function RootLayout({ children, params: routeParams }) {
+  const params = await routeParams;
+  const [getBrand, categories] = await Promise.all([
+    required("brand", { brandName: params.brand }),
+    optionalList("category/brand", { brandName: params.brand }),
+  ]);
 
-  const getBrand = await axios
-    .post(`${process.env.NEXT_PUBLIC_BASE_URL}/brand`, {
-      brandName: params?.brand,
-    })
-    .then((res) => {
-      return res?.data?.data;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-    
-    if (!getBrand) notFound();
-    
   return (
     <>
       <BrandMobileNav
         menus={menus}
-        data={getCatByBrand?.data}
+        data={categories}
         brandName={getBrand?.slug}
         brandColor={getBrand?.color}
       />
       <div className="sticky top-0 shadow-lg bg-white z-50 lg:block hidden">
         <NavbarBrand
-          brand={getBrand}
-          category={getCatByBrand?.data}
+          brand={{ brandName: getBrand.brandName, brandLogo: getBrand.brandLogo }}
+          category={categories}
           brandName={getBrand?.slug}
         />
       </div>
       {children}
+      <nav aria-label="Brand services" className="bg-white flex flex-wrap justify-center gap-5 p-4 text-blue-700 underline">
+        <Link href={getBrand.slug + "/aboutus"}>About our service</Link>
+        <Link href={getBrand.slug + "/contactus"}>Request a repair</Link>
+        <Link href={getBrand.slug + "/ratings"}>Customer reviews</Link>
+        <Link href="/blog">Repair guides</Link>
+      </nav>
       {/* Whatsapp icon for mobile */}
       {/* <div className="lg:hidden block">
         <Link href={`tel:${process.env.NEXT_PUBLIC_PHONE_NUM}`}>
